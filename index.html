@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Learning Platform</title>
+    
+    <!-- Critical CSS to prevent layout shift -->
+    <style>
+        /* Prevent layout shift during load */
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .app-container { display: flex; height: 100vh; }
+        .left-panel, .middle-panel, .right-panel { min-height: 100vh; }
+        .editor-controls { display: flex; gap: 10px; padding: 15px 20px; }
+        .run-button, .control-btn, .nav-button { 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            font-size: 14px; 
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .run-button { background-color: #ff6b35; color: white; }
+        .control-btn { background-color: #444; color: white; }
+        .nav-button { padding: 8px 16px; font-size: 14px; }
+        .back-button { background-color: #ffd700; color: #1a1a1a; }
+        .next-button { background-color: #666; color: white; }
+        .clear-button { background-color: #e74c3c; color: white; }
+    </style>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css" as="style">
+    
+    <!-- Load CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Load fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <div class="top-bar">
+            <div class="top-left">
+                <span class="material-symbols-outlined">school</span>
+                <span class="course-title">SQL Course</span>
+                <div class="lessons-dropdown">
+                    <button class="lessons-dropdown-btn">
+                        <span class="material-symbols-outlined">menu_book</span>
+                        <span id="current-lesson-title">Lesson 1</span>
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                    <div class="lessons-dropdown-menu" id="lessons-dropdown-menu">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="top-center">
+                <!-- Removed: Database name display -->
+            </div>
+            <div class="top-right">
+                <span class="results-label">Query Results</span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Left Panel - Lesson Content -->
+            <div class="left-panel" id="left-panel">
+                <div class="lesson-content">
+                    <h1>WHY LEARN SQL?</h1>
+                    <h2>Exploring Data with SQL</h2>
+                    
+                    <div class="lesson-text">
+                        <p>Like many organizations, Job Corps uses <strong>SQL</strong> (Structured Query Language) to access its databases.</p>
+                        
+                        <p>A <strong>database</strong> is a set of data stored in a computer. This data is usually structured into <strong>tables</strong>. Tables can grow large and have a multitude of columns and records.</p>
+                        
+                        <p>Spreadsheets, like Microsoft Excel and Google Sheets, allow you to view and manipulate data directly: with selecting, filtering, sorting, etc. By applying a number of these operations you can obtain the subset of data you are seeking.</p>
+                        
+                        <p><strong>SQL</strong> (pronounced "S-Q-L" or "sequel") allows you to write <strong>queries</strong> which define the subset of data you are seeking. Unlike Excel and Sheets, your computer and SQL will handle how to get the data; you can focus on what data you would like. You can save these queries, refine them, share them, and run them on different databases.</p>
+                        
+                        <p>It is a great way to access data and a great entry point to programming because its syntax (the specific vocabulary that gives instructions to the computer) is very human-readable. Without knowing any SQL, you might still be able to guess what each command will do.</p>
+                        
+                        <p>On her first day in the Job Corps Technology Training program, Catherine wants to become familiar with the program's data, so she connects to the training database and uses SQL to explore it.</p>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions</h3>
+                        <p><strong>Checkpoint 1 Enabled</strong></p>
+                        <p>1. One of the tables in the Job Corps training database is called <code>browse</code>. It contains information on each time someone visited the training site. Paste the following code into the code editor (middle panel) and click Run.</p>
+                        
+                        <div class="code-example">
+                            <pre><code>SELECT *
+FROM browse
+LIMIT 10;</code></pre>
+                        </div>
+                        
+                        <p>This code will select all (*) columns from browse for the first 10 records.</p>
+                        <p>Enter the correct code and click "Run". Once complete, click "Next" to go to the next exercise.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resizer 1 -->
+            <div class="resizer" id="resizer-1"></div>
+
+            <!-- Middle Panel - Code Editor -->
+            <div class="middle-panel" id="middle-panel">
+                <div class="code-editor-container">
+                    <textarea id="sql-editor" placeholder="Enter your SQL query here..."></textarea>
+                </div>
+                <div class="editor-controls">
+                    <button id="run-btn" class="run-button"><span class="material-symbols-outlined">play_arrow</span><span>Run</span></button>
+                    <button id="reset-btn" class="control-btn"><span class="material-symbols-outlined">restart_alt</span></button>
+                </div>
+            </div>
+            
+            <!-- Resizer 2 -->
+            <div class="resizer" id="resizer-2"></div>
+
+            <!-- Right Panel - Query Results -->
+            <div class="right-panel" id="right-panel">
+                <div class="results-container">
+                    <div id="results-content">
+                        <p class="placeholder-text">Run a query to see results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bottom-bar">
+            <div class="progress-indicator">
+                <span>1/22</span>
+            </div>
+            <div class="navigation-buttons">
+                <button id="clear-progress-btn" class="nav-button clear-button" style="background-color: #e74c3c; margin-right: auto;">Clear Progress</button>
+                <button id="back-btn" class="nav-button back-button">Back</button>
+                <button id="next-btn" class="nav-button next-button">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scorm-package.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="js/resizer.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lom xmlns="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd">
+  <general>
+    <identifier>
+      <catalog>SQL_COURSE</catalog>
+      <entry>SQL_COURSE_001</entry>
+    </identifier>
+    <title>
+      <string>SQL Learning Platform</string>
+    </title>
+    <description>
+      <string>Interactive SQL learning course for students featuring hands-on exercises and real-time query execution.</string>
+    </description>
+    <keyword>
+      <string>SQL</string>
+      <string>Database</string>
+      <string>Programming</string>
+      <string>Computer Science</string>
+    </keyword>
+  </general>
+  <lifecycle>
+    <version>
+      <string>1.0</string>
+    </version>
+    <status>
+      <source>LOMv1.0</source>
+      <value>final</value>
+    </status>
+  </lifecycle>
+  <technical>
+    <format>text/html</format>
+    <location>index.html</location>
+    <requirement>
+      <type>browser</type>
+      <name>
+        <source>LOMv1.0</source>
+        <value>any</value>
+      </name>
+      <minimumversion>Chrome 60+, Firefox 55+, Safari 12+, Edge 79+</minimumversion>
+    </requirement>
+  </technical>
+  <educational>
+    <learningresourcetype>
+      <source>LOMv1.0</source>
+      <value>exercise</value>
+    </learningresourcetype>
+    <interactivitylevel>
+      <source>LOMv1.0</source>
+      <value>high</value>
+    </interactivitylevel>
+    <intendedenduserrole>
+      <source>LOMv1.0</source>
+      <value>learner</value>
+    </intendedenduserrole>
+    <context>
+      <source>LOMv1.0</source>
+      <value>school</value>
+    </context>
+    <typicalagerange>
+      <string>14-18</string>
+    </typicalagerange>
+    <difficulty>
+      <source>LOMv1.0</source>
+      <value>beginner</value>
+    </difficulty>
+  </educational>
+  <rights>
+    <cost>
+      <source>LOMv1.0</source>
+      <value>no</value>
+    </cost>
+    <copyrightandotherrestrictions>
+      <source>LOMv1.0</source>
+      <value>yes</value>
+    </copyrightandotherrestrictions>
+  </rights>
+</lom>
